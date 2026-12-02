@@ -82,7 +82,7 @@
       const recordResult = results[0];
       if (recordResult.status === 'rejected') throw recordResult.reason;
       const record = recordResult.value;
-      profile.innerHTML = '<div class="flex flex-col gap-3"><div class="flex items-center gap-3"><span class="w-12 h-12 rounded-full bg-surface-container-low text-primary flex items-center justify-center"><span class="material-symbols-outlined">pets</span></span>' +
+      profile.innerHTML = '<div class="flex flex-col gap-3"><div class="flex items-center gap-3"><span class="w-12 h-12 rounded-full bg-surface-container-low text-primary flex items-center justify-center"><span translate="no" class="material-symbols-outlined">pets</span></span>' +
         '<div><h2 class="font-title-lg text-title-lg text-on-surface font-bold">' + escapeHtml(animal.name) + '</h2><p class="font-body-sm text-on-surface-variant">' + escapeHtml(animal.speciesCode) + ' • ' + escapeHtml(animal.breedCode) + '</p></div></div>' +
         '<dl class="grid grid-cols-1 sm:grid-cols-3 gap-3">' +
         '<div><dt class="font-label-sm text-on-surface-variant">Allergies</dt><dd class="font-body-md text-on-surface">' + escapeHtml(record.allergies) + '</dd></div>' +

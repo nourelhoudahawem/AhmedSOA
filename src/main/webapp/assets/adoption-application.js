@@ -56,7 +56,7 @@
   }
 
   form.innerHTML = '<section class="bg-surface-container-lowest rounded-DEFAULT p-5 shadow-sm flex flex-col gap-4">' +
-    '<div class="flex items-center gap-2"><span class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[18px]">edit_note</span></span><h2 class="font-headline-sm text-headline-sm text-on-surface">Your adoption request</h2></div>' +
+    '<div class="flex items-center gap-2"><span class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-primary"><span translate="no" class="material-symbols-outlined text-[18px]">edit_note</span></span><h2 class="font-headline-sm text-headline-sm text-on-surface">Your adoption request</h2></div>' +
     '<label class="font-label-md text-label-md text-on-surface" for="adoptionMotivation">Why would you like to adopt this animal?</label>' +
     '<textarea id="adoptionMotivation" required maxlength="2000" rows="5" class="w-full px-space-md py-3 rounded-DEFAULT bg-surface-container-low text-on-surface font-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Share your message with the listing owner."></textarea>' +
     '<p id="adoptionFeedback" class="font-body-sm text-on-surface-variant" role="status"></p>' +

@@ -198,7 +198,7 @@
         '<div class="flex items-baseline justify-between mb-1"><h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">' + escapeHtml(report.animalName || 'Unidentified animal') + '</h3>' +
         '<span class="font-label-sm text-label-sm text-secondary font-semibold">' + (Number.isNaN(date.getTime()) ? escapeHtml(report.eventDate) : escapeHtml(date.toLocaleDateString())) + '</span></div>' +
         '<p class="font-body-md text-body-md text-on-surface-variant mb-space-sm">' + escapeHtml(report.speciesCode) + ' • ' + escapeHtml(report.breedCode) + '</p>' +
-        '<div class="space-y-1.5 mb-space-md text-on-surface-variant font-body-sm text-body-sm"><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-primary">location_on</span><span class="truncate">' + escapeHtml(report.location) + '</span></div>' +
+        '<div class="space-y-1.5 mb-space-md text-on-surface-variant font-body-sm text-body-sm"><div class="flex items-center gap-1.5"><span translate="no" class="material-symbols-outlined text-[16px] text-primary">location_on</span><span class="truncate">' + escapeHtml(report.location) + '</span></div>' +
         '<p class="line-clamp-3">' + escapeHtml(report.description) + '</p></div></div>' +
         '<div class="pt-space-sm bg-surface-container-low -mx-space-md -mb-space-md p-space-md rounded-b-lg flex items-center justify-between"><span class="font-label-sm text-label-sm text-primary font-semibold">Approved community report</span><span class="font-label-md text-label-md text-on-surface font-semibold">View details</span></div></article>';
     }).join('');

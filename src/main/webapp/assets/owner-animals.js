@@ -86,7 +86,7 @@
       const weight = animal.weightKg == null ? 'Not recorded' : animal.weightKg + ' kg';
       card.innerHTML = '<div class="flex items-start justify-between gap-space-md">' +
         '<div class="flex items-center gap-space-md min-w-0">' +
-        '<div class="w-16 h-16 rounded-full bg-surface-container-low text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[30px]">pets</span></div>' +
+        '<div class="w-16 h-16 rounded-full bg-surface-container-low text-primary flex items-center justify-center shrink-0"><span translate="no" class="material-symbols-outlined text-[30px]">pets</span></div>' +
         '<div class="min-w-0"><h2 class="font-headline-sm text-headline-sm text-on-surface truncate">' + escapeHtml(animal.name) + '</h2>' +
         '<p class="font-body-sm text-body-sm text-on-surface-variant truncate">' + escapeHtml(species) + ' • ' + escapeHtml(breed) + '</p></div></div>' +
         '<span class="px-space-sm py-1 rounded-full bg-surface-container-low text-primary font-label-sm">' + (animal.active ? 'Active' : 'Inactive') + '</span></div>' +
