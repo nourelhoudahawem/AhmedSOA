@@ -35,6 +35,9 @@
   const stepperSection = stepper && stepper.closest('.w-full.bg-surface-container-lowest');
   if (stepperSection) container.insertBefore(panel, stepperSection);
   else container.appendChild(panel);
+  Array.from(container.children).forEach(function (child) {
+    if (child !== panel) child.style.setProperty('display', 'none', 'important');
+  });
 
   const animalSelect = panel.querySelector('#booking-animal');
   const vetSelect = panel.querySelector('#booking-vet');

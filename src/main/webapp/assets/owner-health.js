@@ -3,9 +3,6 @@
 
   const main = document.querySelector('main');
   if (!main || !window.PawCareAuth) return;
-  const path = window.location.pathname;
-  const marker = path.indexOf('/stitch/');
-  const contextPath = marker >= 0 ? path.slice(0, marker) : '';
 
   function escapeHtml(value) {
     return String(value == null || value === '' ? 'Not recorded' : value)
@@ -75,7 +72,7 @@
     document.getElementById('health-vaccinations').replaceChildren();
     document.getElementById('health-treatments').replaceChildren();
     try {
-      const base = contextPath + '/api/animals/' + encodeURIComponent(animal.id);
+      const base = '/api/animals/' + encodeURIComponent(animal.id);
       const results = await Promise.allSettled([
         get(base + '/medical-record'), get(base + '/vaccinations'), get(base + '/treatments')
       ]);
@@ -112,7 +109,7 @@
     renderShell();
     const select = document.getElementById('health-animal-select');
     try {
-      const animals = await get(contextPath + '/api/animals');
+      const animals = await get('/api/animals');
       if (!Array.isArray(animals)) throw new Error('The animal list response was invalid.');
       select.replaceChildren();
       if (!animals.length) {

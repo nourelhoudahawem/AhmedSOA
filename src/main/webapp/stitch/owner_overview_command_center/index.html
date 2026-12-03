@@ -1,26 +1,20 @@
 <!DOCTYPE html>
 
 <html lang="en" data-required-role="OWNER"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><link rel="stylesheet" href="../../assets/material-symbols.css"/><link rel="stylesheet" href="../../assets/auth-screens/owner_overview_command_center.css"/><script src="../../assets/auth-session.js"></script><script defer src="../../assets/owner-appointments.js"></script><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><link rel="stylesheet" href="../../assets/material-symbols.css"/><link rel="stylesheet" href="../../assets/auth-screens/owner_overview_command_center.css"/><script src="../../assets/auth-session.js"></script><script defer src="../../assets/owner-appointments.js"></script><script defer src="../../assets/owner-overview.js?v=3"></script><style>html.pawcare-auth-pending body{visibility:hidden!important}</style><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
     body {
       min-height: max(884px, 100dvh);
     }
   </style>
-  </head><body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><img alt="PawCare" class="h-8 w-auto object-contain flex-shrink-0" src="../../assets/pawcare-logo.png"/><div class="flex flex-col min-w-0"><span class="font-title-lg text-title-lg text-on-surface font-bold tracking-tight truncate leading-tight">PawCare</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate uppercase tracking-wider">Overview</span></div></div><div class="flex items-center gap-space-xs flex-shrink-0"><button aria-label="Notifications" class="relative w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-primary transition-colors"><span translate="no" class="material-symbols-outlined text-[24px]">notifications</span><span class="absolute top-2 right-2 w-4 h-4 bg-secondary-container text-on-primary font-label-sm text-[10px] leading-none font-bold rounded-full flex items-center justify-center">3</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span translate="no" class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-24 bg-surface"><div class="flex flex-col w-full px-margin space-y-space-lg pb-space-xl">
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><img alt="PawCare" class="h-8 w-auto object-contain flex-shrink-0" src="../../assets/pawcare-logo.png"/><div class="flex flex-col min-w-0"><span class="font-title-lg text-title-lg text-on-surface font-bold tracking-tight truncate leading-tight">PawCare</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate uppercase tracking-wider">Overview</span></div></div><div class="flex items-center gap-space-xs flex-shrink-0"><button aria-label="Notifications" class="relative w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-primary transition-colors"><span translate="no" class="material-symbols-outlined text-[24px]">notifications</span><span id="notificationCount" class="hidden absolute top-2 right-2 w-4 h-4 bg-secondary-container text-on-primary font-label-sm text-[10px] leading-none font-bold rounded-full items-center justify-center"></span></button><div id="ownerAvatar" class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary font-label-md font-bold" aria-hidden="true">·</div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-24 bg-surface"><div class="flex flex-col w-full px-margin space-y-space-lg pb-space-xl">
 <!-- Greeting Header -->
 <section class="flex flex-col pt-space-sm">
 <div class="flex items-center justify-between">
 <div class="flex flex-col">
-<h1 class="font-headline-md text-headline-md text-on-surface tracking-tight">
-          Good morning, Jessica! 👋
-        </h1>
-<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
-          Here is how Barnaby and Luna are doing today.
-        </p>
+<h1 id="ownerGreeting" class="font-headline-md text-headline-md text-on-surface tracking-tight">Hello</h1>
+<p id="ownerSummary" class="font-body-md text-body-md text-on-surface-variant mt-0.5">Loading your account…</p>
 </div>
-<div class="relative w-12 h-12 rounded-full overflow-hidden flex-shrink-0 shadow-sm">
-<img class="w-full h-full object-cover" data-alt="Warm natural portrait of Jessica Miller, a smiling pet owner with soft natural lighting, golden hour rim light, modern lifestyle pet care aesthetic, friendly and authentic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9LSu_8aUfn5xmzOSlH3hpvSc3GD6RV_VYUjD8bCNXu-jWExRReytzz6Clptx2N56CsqUQA8Sc89t8b2up6R5_lyI2AqxkS_vLlDMFjAsRH6FWL8s7HPWJrAQasiiuFM0nFVUcCISEYpBzv5JG9FZdx2C5VH39HEMcRWeG3Dyzvj3AIMNgFMlUMLho_2ru1SBabgQeIaoJkH86W1Jh4IxCq4sdLWnsOi0uAMX5SzM"/>
-</div>
+<div id="ownerPortrait" class="relative w-12 h-12 rounded-full overflow-hidden flex-shrink-0 shadow-sm bg-primary text-on-primary flex items-center justify-center font-title-lg font-bold" aria-hidden="true">·</div>
 </div>
 <!-- Quick KPI Stats Cards Row -->
 <div class="grid grid-cols-3 gap-space-sm mt-space-md">
@@ -29,7 +23,7 @@
 <div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary mb-space-xs">
 <span translate="no" class="material-symbols-outlined text-[18px]">pets</span>
 </div>
-<span class="font-headline-sm text-headline-sm text-on-surface font-bold">2</span>
+<span id="kpiPets" class="font-headline-sm text-headline-sm text-on-surface font-bold">0</span>
 <span class="font-label-sm text-label-sm text-on-surface-variant truncate w-full">Pets Active</span>
 </div>
 <!-- Upcoming Visit -->
@@ -37,7 +31,7 @@
 <div class="w-8 h-8 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary mb-space-xs">
 <span translate="no" class="material-symbols-outlined text-[18px]">event</span>
 </div>
-<span class="font-headline-sm text-headline-sm text-on-surface font-bold">1</span>
+<span id="kpiVisits" class="font-headline-sm text-headline-sm text-on-surface font-bold">0</span>
 <span class="font-label-sm text-label-sm text-on-surface-variant truncate w-full">Next Visit</span>
 </div>
 <!-- Pending Adoption -->
@@ -45,153 +39,35 @@
 <div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary mb-space-xs">
 <span translate="no" class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
 </div>
-<span class="font-headline-sm text-headline-sm text-on-surface font-bold">1</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant truncate w-full">Adoption Pen.</span>
+<span id="kpiAdoptions" class="font-headline-sm text-headline-sm text-on-surface font-bold">0</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate w-full">Adoptions</span>
 </div>
 </div>
 </section>
 <!-- Quick Action Buttons -->
 <section class="flex flex-col space-y-space-xs">
 <div class="grid grid-cols-2 gap-space-sm">
-<button class="bg-primary text-on-primary py-space-sm px-space-md rounded-full shadow-sm flex items-center justify-center gap-space-xs active:scale-[0.98] transition-transform">
+<a class="bg-primary text-on-primary py-space-sm px-space-md rounded-full shadow-sm flex items-center justify-center gap-space-xs active:scale-[0.98] transition-transform" href="../appointment_request_pine_valley_feline_sanctuary/">
 <span translate="no" class="material-symbols-outlined text-[20px]">calendar_add_on</span>
 <span class="font-label-lg text-label-lg font-semibold truncate">Book Visit</span>
-</button>
-<button class="bg-surface-container-high text-on-surface py-space-sm px-space-md rounded-full shadow-sm flex items-center justify-center gap-space-xs active:scale-[0.98] transition-transform">
+</a>
+<a class="bg-surface-container-high text-on-surface py-space-sm px-space-md rounded-full shadow-sm flex items-center justify-center gap-space-xs active:scale-[0.98] transition-transform" href="../health_medical_records/">
 <span translate="no" class="material-symbols-outlined text-[20px] text-primary">add_notes</span>
 <span class="font-label-lg text-label-lg font-semibold truncate">Log Health</span>
-</button>
-</div>
-<!-- 24/7 Emergency Vet Bar -->
-<div class="bg-secondary-fixed/50 p-space-sm px-space-md rounded-full flex items-center justify-between shadow-sm">
-<div class="flex items-center gap-space-xs min-w-0">
-<div class="w-7 h-7 rounded-full bg-secondary text-on-secondary flex items-center justify-center flex-shrink-0 animate-pulse">
-<span translate="no" class="material-symbols-outlined text-[16px]">call</span>
-</div>
-<div class="flex flex-col min-w-0">
-<span class="font-label-md text-label-md text-on-secondary-fixed font-bold truncate">24/7 Urgent Care Helpline</span>
-<span class="font-label-sm text-label-sm text-on-secondary-fixed-variant truncate">Instant triage with Dr. on call</span>
-</div>
-</div>
-<button class="bg-secondary text-on-secondary font-label-sm text-label-sm px-space-md py-1 rounded-full flex-shrink-0 font-semibold active:opacity-90">
-        Call Now
-      </button>
+</a>
 </div>
 </section>
-<!-- Health Alerts & Reminders Banner -->
-<section class="bg-tertiary-fixed/30 rounded-lg p-space-md flex flex-col space-y-space-xs relative overflow-hidden shadow-sm">
-<div class="flex items-start gap-space-sm">
-<div class="w-9 h-9 rounded-full bg-tertiary-fixed-dim text-on-tertiary-fixed flex items-center justify-center flex-shrink-0 shadow-sm">
-<span translate="no" class="material-symbols-outlined text-[20px]">medication</span>
-</div>
-<div class="flex flex-col flex-1 min-w-0">
-<div class="flex items-center gap-space-xs">
-<span class="font-title-lg text-title-lg text-on-surface font-bold">Preventative Due</span>
-<span class="bg-tertiary text-on-tertiary font-label-sm text-[10px] px-2 py-0.5 rounded-full uppercase tracking-wider font-semibold">In 3 Days</span>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
-          Monthly Flea &amp; Tick chewable is scheduled for <span class="font-semibold text-on-surface">Barnaby</span> &amp; <span class="font-semibold text-on-surface">Luna</span>.
-        </p>
-</div>
-</div>
-<div class="flex items-center justify-end gap-space-sm pt-space-xs">
-<button class="text-on-surface-variant font-label-md text-label-md px-space-sm py-1 rounded-full hover:bg-surface-container/50">
-        Snooze
-      </button>
-<button class="bg-primary-container text-on-primary-container font-label-md text-label-md px-space-md py-1.5 rounded-full font-bold shadow-sm active:scale-95 transition-transform flex items-center gap-1" id="markGivenBtn">
-<span translate="no" class="material-symbols-outlined text-[16px]">check_circle</span>
-<span>Mark as Given</span>
-</button>
-</div>
-</section>
-<!-- My Pets Carousel / Card Section -->
+<!-- My Pets -->
 <section class="flex flex-col space-y-space-sm">
 <div class="flex items-center justify-between">
 <h2 class="font-title-lg text-title-lg text-on-surface font-bold">My Pets</h2>
-<button class="flex items-center gap-0.5 text-primary font-label-lg text-label-lg font-bold">
+<a class="flex items-center gap-0.5 text-primary font-label-lg text-label-lg font-bold" href="../my_pets_pet_profiles/">
 <span>Add New Pet</span>
 <span translate="no" class="material-symbols-outlined text-[18px]">add_circle</span>
-</button>
+</a>
 </div>
-<!-- Cards Scroll Area -->
-<div class="flex gap-space-md overflow-x-auto pb-space-xs -mx-margin px-margin">
-<!-- Pet 1: Barnaby -->
-<div class="bg-surface-container-lowest w-[280px] flex-shrink-0 rounded-lg p-space-md shadow-sm flex flex-col justify-between space-y-space-md">
-<div class="flex items-start gap-space-md">
-<div class="w-16 h-16 rounded-full overflow-hidden flex-shrink-0 relative shadow-inner">
-<img class="w-full h-full object-cover" data-alt="Cute 5-month-old golden retriever puppy named Barnaby looking directly into the camera with joyful eyes and a glossy coat, outdoor soft focus greenery background, bright pet photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpRqKs1a_cP0bddp08v6hO60puCmnJoPbE44gTm8XPOM67UKrP1pCC8dJxVg3kVgFrSfqVj6c-pOnmKxqyk0uM4j2oFODOzYNDzK8-mZho_NqTsBNYQvdlMnX2r6RPUEduZsWHUq_FvIkwrLMAXRCHa87iSy_DLRZ2c52uX9USvRF25qj--sP092P7JYRpC2DsL1a4IMmCbcEyw5Q_05RIOsyNevWrqA1XTl0-imo"/>
-<div class="absolute bottom-0 right-0 w-4 h-4 rounded-full bg-primary flex items-center justify-center text-on-primary">
-<span translate="no" class="material-symbols-outlined text-[10px]">male</span>
-</div>
-</div>
-<div class="flex flex-col min-w-0">
-<div class="flex items-center gap-1">
-<h3 class="font-title-lg text-title-lg text-on-surface font-bold truncate">Barnaby</h3>
-<span translate="no" class="material-symbols-outlined text-primary text-[16px]" title="Puppy Program">verified</span>
-</div>
-<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Golden Retriever • 5 mos</span>
-<div class="mt-1">
-<span class="inline-flex items-center gap-1 bg-primary-fixed/40 text-on-primary-fixed-variant font-label-sm text-label-sm px-2 py-0.5 rounded-full font-semibold">
-<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
-                Up-to-Date
-              </span>
-</div>
-</div>
-</div>
-<div class="bg-surface-container-low p-space-sm rounded-DEFAULT flex items-center justify-between text-on-surface">
-<div class="flex flex-col">
-<span class="font-label-sm text-label-sm text-on-surface-variant">Weight</span>
-<span class="font-label-lg text-label-lg font-bold">24.2 lbs</span>
-</div>
-<div class="w-px h-6 bg-outline-variant/30"></div>
-<div class="flex flex-col">
-<span class="font-label-sm text-label-sm text-on-surface-variant">Rabies Booster</span>
-<span class="font-label-lg text-label-lg font-bold text-primary">In 4 Mos</span>
-</div>
-</div>
-<button class="w-full bg-surface-container-high text-primary font-label-lg text-label-lg py-2 rounded-full font-bold flex items-center justify-center gap-1 active:bg-surface-container-highest transition-colors">
-<span>View Health Card</span>
-<span translate="no" class="material-symbols-outlined text-[16px]">arrow_forward</span>
-</button>
-</div>
-<!-- Pet 2: Luna -->
-<div class="bg-surface-container-lowest w-[280px] flex-shrink-0 rounded-lg p-space-md shadow-sm flex flex-col justify-between space-y-space-md">
-<div class="flex items-start gap-space-md">
-<div class="w-16 h-16 rounded-full overflow-hidden flex-shrink-0 relative shadow-inner">
-<img class="w-full h-full object-cover" data-alt="Beautiful Siamese mix cat named Luna with piercing blue eyes and seal point coloring, sitting comfortably on a soft pastel blanket indoors, calm ambient light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-r7xo_hhV31AHXOXMWgTjaC3nBbPhboZi7qUCecBe7ViZt7Ls4e2LCmrYsxDilzP8vsnMFPYDPNj3hBXGoEsdfWWhdEQbVz4mdNQRwjfuv7jZBZJTLMDd27iORNtdlTSWJH6EUeoSkUh-i9qU5t2qclT8rb1379FzEAs64WtVLzZFunoMi6JP5JUTXgSLhYJlcLVBdq5iz8CrND9Tr1Q6Yls3YZ8HRvwhb37CK7Y"/>
-<div class="absolute bottom-0 right-0 w-4 h-4 rounded-full bg-secondary-container flex items-center justify-center text-on-primary">
-<span translate="no" class="material-symbols-outlined text-[10px]">female</span>
-</div>
-</div>
-<div class="flex flex-col min-w-0">
-<div class="flex items-center gap-1">
-<h3 class="font-title-lg text-title-lg text-on-surface font-bold truncate">Luna</h3>
-</div>
-<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Siamese Mix • 4 yrs</span>
-<div class="mt-1">
-<span class="inline-flex items-center gap-1 bg-tertiary-fixed/60 text-on-tertiary-fixed-variant font-label-sm text-label-sm px-2 py-0.5 rounded-full font-semibold">
-<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
-                Dental Recommended
-              </span>
-</div>
-</div>
-</div>
-<div class="bg-surface-container-low p-space-sm rounded-DEFAULT flex items-center justify-between text-on-surface">
-<div class="flex flex-col">
-<span class="font-label-sm text-label-sm text-on-surface-variant">Weight</span>
-<span class="font-label-lg text-label-lg font-bold">9.1 lbs</span>
-</div>
-<div class="w-px h-6 bg-outline-variant/30"></div>
-<div class="flex flex-col">
-<span class="font-label-sm text-label-sm text-on-surface-variant">Spayed</span>
-<span class="font-label-lg text-label-lg font-bold text-on-surface">Verified</span>
-</div>
-</div>
-<button class="w-full bg-surface-container-high text-primary font-label-lg text-label-lg py-2 rounded-full font-bold flex items-center justify-center gap-1 active:bg-surface-container-highest transition-colors">
-<span>View Health Card</span>
-<span translate="no" class="material-symbols-outlined text-[16px]">arrow_forward</span>
-</button>
-</div>
+<div id="ownerPetCards" class="flex gap-space-md overflow-x-auto pb-space-xs -mx-margin px-margin" aria-live="polite">
+<p class="font-body-md text-on-surface-variant">Loading your pets…</p>
 </div>
 </section>
 <!-- Upcoming Appointments Card -->
@@ -203,69 +79,15 @@
 <div id="ownerAppointments" class="bg-surface-container-lowest rounded-lg p-space-md shadow-sm flex flex-col space-y-space-md" aria-live="polite">
 <p class="text-on-surface-variant font-body-md" role="status">Loading appointments…</p>
 </div>
-</section><!-- Recent Medical & Care Activity Timeline -->
+</section><!-- Recent care activity -->
 <section class="flex flex-col space-y-space-sm">
 <div class="flex items-center justify-between">
 <h2 class="font-title-lg text-title-lg text-on-surface font-bold">Recent Care Activity</h2>
-<a class="font-label-md text-label-md text-primary font-semibold hover:underline" href="#">Full History</a>
+<a class="font-label-md text-label-md text-primary font-semibold hover:underline" href="../health_medical_records/">Full History</a>
 </div>
-<div class="bg-surface-container-lowest rounded-lg p-space-md shadow-sm flex flex-col space-y-space-md">
-<!-- Item 1: Vaccination -->
-<div class="flex items-start gap-space-sm">
-<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary flex-shrink-0">
-<span translate="no" class="material-symbols-outlined text-[20px]">vaccines</span>
-</div>
-<div class="flex flex-col flex-1 min-w-0">
-<div class="flex items-center justify-between">
-<span class="font-label-lg text-label-lg font-bold text-on-surface">Vaccination Administered</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">Oct 12</span>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
-            DHPP Booster administered by Dr. Jenkins for <span class="font-semibold text-on-surface">Barnaby</span>.
-          </p>
-</div>
-</div>
-<div class="w-full h-px bg-surface-container"></div>
-<!-- Item 2: Weight Check -->
-<div class="flex items-start gap-space-sm">
-<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary flex-shrink-0">
-<span translate="no" class="material-symbols-outlined text-[20px]">scale</span>
-</div>
-<div class="flex flex-col flex-1 min-w-0">
-<div class="flex items-center justify-between">
-<span class="font-label-lg text-label-lg font-bold text-on-surface">Weight Check Recorded</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">Oct 12</span>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
-            24.2 lbs logged for <span class="font-semibold text-on-surface">Barnaby</span> — on healthy developmental curve.
-          </p>
-</div>
-</div>
-<div class="w-full h-px bg-surface-container"></div>
-<!-- Item 3: Adoption Application -->
-<div class="flex items-start gap-space-sm">
-<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary flex-shrink-0">
-<span translate="no" class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">assignment_turned_in</span>
-</div>
-<div class="flex flex-col flex-1 min-w-0">
-<div class="flex items-center justify-between">
-<span class="font-label-lg text-label-lg font-bold text-on-surface">Adoption Application Submitted</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">Oct 20</span>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
-            Official certificate request for <span class="font-semibold text-on-surface">Barnaby</span> under Maple Shelter review.
-          </p>
-</div>
-</div>
+<div id="ownerActivity" class="bg-surface-container-lowest rounded-lg p-space-md shadow-sm flex flex-col space-y-space-md" aria-live="polite">
+<p class="font-body-md text-on-surface-variant">No care activity yet.</p>
 </div>
 </section>
 </div>
-<script>
-  // Simple micro-interaction for the health alert mark given button
-  document.getElementById('markGivenBtn')?.addEventListener('click', function() {
-    this.classList.remove('bg-primary-container', 'text-on-primary-container');
-    this.classList.add('bg-primary', 'text-on-primary');
-    this.innerHTML = '<span translate="no" class="material-symbols-outlined text-[16px]">done_all</span><span>Completed</span>';
-    this.disabled = true;
-  });
-</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/80 backdrop-blur-xl shadow-[0_-1px_12px_rgba(0,0,0,0.04)]" data-active-classes="text-primary font-semibold"><div class="flex justify-around items-center h-16 px-space-xs"><a aria-current="page" class="flex flex-col items-center justify-center min-w-[56px] h-12 gap-0.5 transition-colors text-primary font-semibold" data-path="overview" href="#"><span translate="no" class="material-symbols-outlined text-[22px]">dashboard</span><span class="font-label-sm text-label-sm tracking-normal">Overview</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 gap-0.5 text-on-surface-variant hover:text-primary transition-colors" data-path="my-pets" href="../my_pets_pet_profiles/"><span translate="no" class="material-symbols-outlined text-[22px]">pets</span><span class="font-label-sm text-label-sm tracking-normal">My Pets</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 gap-0.5 text-on-surface-variant hover:text-primary transition-colors" data-path="health" href="../health_medical_records/"><span translate="no" class="material-symbols-outlined text-[22px]">vital_signs</span><span class="font-label-sm text-label-sm tracking-normal">Health</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 gap-0.5 text-on-surface-variant hover:text-primary transition-colors" data-path="appointments" href="#ownerAppointments"><span translate="no" class="material-symbols-outlined text-[22px]">calendar_today</span><span class="font-label-sm text-label-sm tracking-normal">Appointments</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 gap-0.5 text-on-surface-variant hover:text-primary transition-colors" data-path="more" href="#"><span translate="no" class="material-symbols-outlined text-[22px]">grid_view</span><span class="font-label-sm text-label-sm tracking-normal">More</span></a></div></nav></body></html>
+</main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/80 backdrop-blur-xl shadow-[0_-1px_12px_rgba(0,0,0,0.04)]" data-active-classes="text-primary font-semibold"><div class="flex justify-around items-center h-16 px-space-xs"><a aria-current="page" class="flex flex-col items-center justify-center min-w-[56px] h-12 gap-0.5 transition-colors text-primary font-semibold" data-path="overview" href="#"><span translate="no" class="material-symbols-outlined text-[22px]">dashboard</span><span class="font-label-sm text-label-sm tracking-normal">Overview</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 gap-0.5 text-on-surface-variant hover:text-primary transition-colors" data-path="my-pets" href="../my_pets_pet_profiles/"><span translate="no" class="material-symbols-outlined text-[22px]">pets</span><span class="font-label-sm text-label-sm tracking-normal">My Pets</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 gap-0.5 text-on-surface-variant hover:text-primary transition-colors" data-path="health" href="../health_medical_records/"><span translate="no" class="material-symbols-outlined text-[22px]">vital_signs</span><span class="font-label-sm text-label-sm tracking-normal">Health</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 gap-0.5 text-on-surface-variant hover:text-primary transition-colors" data-path="appointments" href="#ownerAppointments"><span translate="no" class="material-symbols-outlined text-[22px]">calendar_today</span><span class="font-label-sm text-label-sm tracking-normal">Appointments</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 gap-0.5 text-on-surface-variant hover:text-primary transition-colors" data-path="more" href="../pawcare_public_lost_found_portal/"><span translate="no" class="material-symbols-outlined text-[22px]">grid_view</span><span class="font-label-sm text-label-sm tracking-normal">Lost</span></a></div></nav></body></html>

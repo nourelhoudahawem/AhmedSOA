@@ -6,11 +6,8 @@
   const filterBar = document.getElementById('pet-filters');
   if (!container || !addButton || !filterBar || !window.PawCareAuth) return;
 
-  const path = window.location.pathname;
-  const stitchPosition = path.indexOf('/stitch/');
-  const contextPath = stitchPosition >= 0 ? path.slice(0, stitchPosition) : '';
-  const speciesUrl = contextPath + '/api/catalog/species';
-  const animalsUrl = contextPath + '/api/animals';
+  const speciesUrl = '/api/catalog/species';
+  const animalsUrl = '/api/animals';
   const speciesNames = new Map();
   const breedNames = new Map();
   let animals = [];
