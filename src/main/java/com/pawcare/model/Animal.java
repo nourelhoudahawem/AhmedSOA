@@ -15,7 +15,8 @@ public record Animal(
         Sex sex,
         BigDecimal weightKg,
         boolean active,
-        LocalDateTime createdAt) {
+        LocalDateTime createdAt,
+        String photoPath) {
 
     public Animal {
         Objects.requireNonNull(ownerId, "ownerId");

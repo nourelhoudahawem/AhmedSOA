@@ -22,9 +22,9 @@ class BusinessRecordValidationTest {
                 null, null, true, null));
         assertThrows(NullPointerException.class, () -> new VeterinarianProfile(null, "LIC-1", "General", null, true));
         assertThrows(NullPointerException.class, () -> new Animal(null, null, "Milo", "CAT", "EUROPEAN",
-                null, Sex.UNKNOWN, null, true, null));
+                null, Sex.UNKNOWN, null, true, null, null));
         assertThrows(NullPointerException.class, () -> new Animal(null, 1L, "Milo", "CAT", "EUROPEAN",
-                null, null, null, true, null));
+                null, null, null, true, null, null));
         assertThrows(NullPointerException.class, () -> new MedicalRecord(null, null, null, null, null, null));
         assertThrows(NullPointerException.class, () -> new Appointment(null, null, 2L, 3L, TIME,
                 "Checkup", AppointmentStatus.PENDING, null, null, null));
@@ -64,7 +64,7 @@ class BusinessRecordValidationTest {
                 null, null, null, null, null, null));
 
         Animal newAnimal = new Animal(null, 1L, "Milo", "CAT", "EUROPEAN", null,
-                Sex.UNKNOWN, null, true, null);
+                Sex.UNKNOWN, null, true, null, null);
         assertNull(newAnimal.id());
         assertNull(newAnimal.birthDate());
         assertNull(newAnimal.weightKg());
@@ -74,11 +74,11 @@ class BusinessRecordValidationTest {
     @Test
     void enforcesSqlNumericRules() {
         assertThrows(IllegalArgumentException.class, () -> new Animal(null, 1L, "Milo", "CAT", "EUROPEAN",
-                null, Sex.UNKNOWN, BigDecimal.ZERO, true, null));
+                null, Sex.UNKNOWN, BigDecimal.ZERO, true, null, null));
         assertThrows(IllegalArgumentException.class, () -> new Animal(null, 1L, "Milo", "CAT", "EUROPEAN",
-                null, Sex.UNKNOWN, new BigDecimal("-0.01"), true, null));
+                null, Sex.UNKNOWN, new BigDecimal("-0.01"), true, null, null));
         assertDoesNotThrow(() -> new Animal(null, 1L, "Milo", "CAT", "EUROPEAN", null,
-                Sex.UNKNOWN, new BigDecimal("0.01"), true, null));
+                Sex.UNKNOWN, new BigDecimal("0.01"), true, null, null));
 
         assertThrows(IllegalArgumentException.class, () -> new AdoptionListing(null, 1L, null, "Title", "Milo",
                 "CAT", "EUROPEAN", -1, Sex.UNKNOWN, "Description", "Tunis", null,
@@ -120,7 +120,7 @@ class BusinessRecordValidationTest {
         assertThrows(NullPointerException.class, () -> new User(1L, "First", "Last", "a@b.c", "hash",
                 null, UserRole.OWNER, true, null));
         assertThrows(NullPointerException.class, () -> new Animal(1L, 2L, "Milo", "CAT", "EUROPEAN",
-                null, Sex.UNKNOWN, null, true, null));
+                null, Sex.UNKNOWN, null, true, null, null));
         assertThrows(NullPointerException.class, () -> new MedicalRecord(1L, 2L, null, null, null, null));
         assertThrows(NullPointerException.class, () -> new Appointment(1L, 2L, 3L, 4L, TIME, "Checkup",
                 AppointmentStatus.PENDING, null, null, TIME));

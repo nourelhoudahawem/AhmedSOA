@@ -57,7 +57,7 @@ public final class AnimalService {
         }
 
         Animal newAnimal = new Animal(null, ownerId, name.strip(), speciesCode.strip(), breedCode.strip(),
-                birthDate, sex, weightKg, true, null);
+                birthDate, sex, weightKg, true, null, null);
         return jdbc.inTransaction(connection -> {
             Animal created = animals.create(newAnimal);
             medicalRecords.create(new MedicalRecord(null, created.id(), null, null, null, null));
@@ -79,7 +79,8 @@ public final class AnimalService {
                     .orElseThrow(() -> new EntityNotFoundException("Animal introuvable."));
             ensureOwner(existing, ownerId);
             Animal updated = new Animal(existing.id(), existing.ownerId(), name.strip(), speciesCode.strip(),
-                    breedCode.strip(), birthDate, sex, weightKg, existing.active(), existing.createdAt());
+                    breedCode.strip(), birthDate, sex, weightKg, existing.active(), existing.createdAt(),
+                    existing.photoPath());
             return animals.update(updated)
                     .orElseThrow(() -> new EntityNotFoundException("Animal introuvable."));
         });

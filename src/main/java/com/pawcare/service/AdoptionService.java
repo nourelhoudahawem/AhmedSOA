@@ -270,7 +270,7 @@ public final class AdoptionService {
             if (animalId == null) {
                 LocalDate birthDate = listing.ageMonths() == null ? null : LocalDate.now().minusMonths(listing.ageMonths());
                 Animal created = animals.create(new Animal(null, request.requesterId(), listing.animalName(),
-                        listing.speciesCode(), listing.breedCode(), birthDate, listing.sex(), null, true, null));
+                        listing.speciesCode(), listing.breedCode(), birthDate, listing.sex(), null, true, null, null));
                 medicalRecords.create(new MedicalRecord(null, created.id(), null, null, null, null));
                 animalId = created.id();
             } else {

@@ -83,7 +83,7 @@
       const weight = animal.weightKg == null ? 'Not recorded' : animal.weightKg + ' kg';
       card.innerHTML = '<div class="flex items-start justify-between gap-space-md">' +
         '<div class="flex items-center gap-space-md min-w-0">' +
-        '<div class="w-16 h-16 rounded-full bg-surface-container-low text-primary flex items-center justify-center shrink-0"><span translate="no" class="material-symbols-outlined text-[30px]">pets</span></div>' +
+        petAvatar(animal) +
         '<div class="min-w-0"><h2 class="font-headline-sm text-headline-sm text-on-surface truncate">' + escapeHtml(animal.name) + '</h2>' +
         '<p class="font-body-sm text-body-sm text-on-surface-variant truncate">' + escapeHtml(species) + ' • ' + escapeHtml(breed) + '</p></div></div>' +
         '<span class="px-space-sm py-1 rounded-full bg-surface-container-low text-primary font-label-sm">' + (animal.active ? 'Active' : 'Inactive') + '</span></div>' +
@@ -93,6 +93,29 @@
         '<div class="flex gap-2"><a href="../health_medical_records/?animalId=' + encodeURIComponent(animal.id) + '" class="bg-surface-container-low hover:bg-surface-container text-primary font-label-md py-2 px-space-md rounded-full">Health</a>' +
         '<button type="button" data-edit-animal="' + escapeHtml(animal.id) + '" class="bg-surface-container-low hover:bg-surface-container text-on-surface-variant font-label-md py-2 px-space-md rounded-full">Edit</button></div></div>';
       container.appendChild(card);
+    });
+    hydratePhotos(container);
+  }
+
+  function petAvatar(animal) {
+    if (!animal.photoPath) {
+      return '<div class="w-16 h-16 rounded-full bg-surface-container-low text-primary flex items-center justify-center shrink-0"><span translate="no" class="material-symbols-outlined text-[30px]">pets</span></div>';
+    }
+    return '<img data-animal-photo="' + escapeHtml(animal.id) + '" alt="" class="w-16 h-16 rounded-full object-cover bg-surface-container-low shrink-0">';
+  }
+
+  function hydratePhotos(root) {
+    root.querySelectorAll('[data-animal-photo]').forEach(function (img) {
+      window.PawCareAuth.request('/api/animals/' + encodeURIComponent(img.dataset.animalPhoto) + '/photo', {
+        headers: { Accept: 'image/jpeg, image/png' }
+      }).then(function (response) {
+        if (!response.ok) return null;
+        return response.blob();
+      }).then(function (blob) {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        img.src = url;
+      }).catch(function () { /* The profile remains usable when the photo cannot be loaded. */ });
     });
   }
 
@@ -168,6 +191,7 @@
       '<label class="font-label-md">Birth date (optional)<input name="birthDate" type="date" class="mt-1 w-full rounded-lg border border-outline-variant bg-surface-container-lowest p-3" value="' + escapeHtml(animal && animal.birthDate) + '"></label>' +
       '<label class="font-label-md">Sex<select name="sex" required class="mt-1 w-full rounded-lg border border-outline-variant bg-surface-container-lowest p-3"><option value="">Select</option><option value="MALE">Male</option><option value="FEMALE">Female</option><option value="UNKNOWN">Unknown</option></select></label>' +
       '<label class="font-label-md">Weight in kg (optional)<input name="weightKg" type="number" min="0.01" max="9999.99" step="0.01" class="mt-1 w-full rounded-lg border border-outline-variant bg-surface-container-lowest p-3" value="' + escapeHtml(animal && animal.weightKg) + '"></label>' +
+      '<label class="font-label-md md:col-span-2">Photo (JPEG or PNG, optional, 5 MB max)<input name="photo" type="file" accept="image/jpeg,image/png" class="mt-1 w-full rounded-lg border border-outline-variant bg-surface-container-lowest p-3"></label>' +
       '<div class="flex justify-end gap-2 pt-2"><button type="button" data-close-editor class="px-4 py-2 rounded-full bg-surface-container text-on-surface">Cancel</button><button type="submit" class="px-5 py-2 rounded-full bg-primary-container text-on-primary">Save pet</button></div></form></section>';
     document.body.appendChild(dialog);
     const form = dialog.querySelector('[data-pet-form]');
@@ -219,13 +243,33 @@
         weightKg: weightValue ? Number(weightValue) : null
       };
       try {
-        await request(animal ? animalsUrl + '/' + encodeURIComponent(animal.id) : animalsUrl, {
+        const saved = await request(animal ? animalsUrl + '/' + encodeURIComponent(animal.id) : animalsUrl, {
           method: animal ? 'PUT' : 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify(payload)
         });
+        let photoError = '';
+        const photo = form.elements.photo.files[0];
+        if (photo && (!/^image\/(jpeg|png)$/.test(photo.type) || photo.size > 5 * 1024 * 1024)) {
+          photoError = 'The pet was saved, but the photo must be a JPEG or PNG of 5 MB or less.';
+        } else if (photo) {
+          try {
+            const data = new FormData();
+            data.append('photo', photo);
+            await request(animalsUrl + '/' + encodeURIComponent(saved.id) + '/photo', {
+              method: 'POST',
+              headers: { Accept: 'application/json' },
+              body: data
+            });
+          } catch (error) {
+            photoError = error.message || 'The pet was saved, but the photo could not be uploaded.';
+          }
+        }
         closeDialog(dialog);
         await loadAnimals();
+        if (photoError) {
+          container.insertAdjacentHTML('afterbegin', '<p class="font-body-sm text-error" role="alert">' + escapeHtml(photoError) + '</p>');
+        }
       } catch (error) {
         showFormMessage(dialog, error.message || 'The pet could not be saved.', true);
         submit.disabled = false;

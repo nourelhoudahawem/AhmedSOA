@@ -80,8 +80,7 @@
       const subtitle = [species, age].filter(Boolean).join(' • ');
       const weight = animal.weightKg == null ? 'Not recorded' : animal.weightKg + ' kg';
       return '<article class="bg-surface-container-lowest w-[280px] flex-shrink-0 rounded-lg p-space-md shadow-sm flex flex-col justify-between space-y-space-md">' +
-        '<div class="flex items-start gap-space-md"><div class="w-16 h-16 rounded-full bg-primary-fixed text-primary flex items-center justify-center flex-shrink-0">' +
-        '<span translate="no" class="material-symbols-outlined text-[30px]">pets</span></div>' +
+        '<div class="flex items-start gap-space-md">' + petAvatar(animal) +
         '<div class="flex flex-col min-w-0"><h3 class="font-title-lg text-title-lg text-on-surface font-bold truncate">' + escapeHtml(animal.name) + '</h3>' +
         '<span class="font-body-sm text-body-sm text-on-surface-variant truncate">' + escapeHtml(subtitle || 'Pet') + '</span></div></div>' +
         '<div class="bg-surface-container-low p-space-sm rounded-DEFAULT flex items-center justify-between">' +
@@ -92,6 +91,29 @@
         '<a class="w-full bg-surface-container-high text-primary font-label-lg text-label-lg py-2 rounded-full font-bold flex items-center justify-center gap-1" href="../health_medical_records/?animalId=' + encodeURIComponent(animal.id) + '">' +
         '<span>View Health Card</span><span translate="no" class="material-symbols-outlined text-[16px]">arrow_forward</span></a></article>';
     }).join('');
+    hydratePhotos(petsPanel);
+  }
+
+  function petAvatar(animal) {
+    if (!animal.photoPath) {
+      return '<div class="w-16 h-16 rounded-full bg-primary-fixed text-primary flex items-center justify-center flex-shrink-0">' +
+        '<span translate="no" class="material-symbols-outlined text-[30px]">pets</span></div>';
+    }
+    return '<img data-animal-photo="' + escapeHtml(animal.id) + '" alt="" class="w-16 h-16 rounded-full object-cover bg-primary-fixed flex-shrink-0">';
+  }
+
+  function hydratePhotos(root) {
+    root.querySelectorAll('[data-animal-photo]').forEach(function (img) {
+      window.PawCareAuth.request('/api/animals/' + encodeURIComponent(img.dataset.animalPhoto) + '/photo', {
+        headers: { Accept: 'image/jpeg, image/png' }
+      }).then(function (response) {
+        if (!response.ok) return null;
+        return response.blob();
+      }).then(function (blob) {
+        if (!blob) return;
+        img.src = URL.createObjectURL(blob);
+      }).catch(function () { /* Keep the profile card even when the photo request fails. */ });
+    });
   }
 
   function renderActivity(items) {

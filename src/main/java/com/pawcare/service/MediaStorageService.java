@@ -161,4 +161,34 @@ public class MediaStorageService {
     public Path getStorageDir() {
         return storageDir;
     }
+
+    /** Moves a validated upload to a stable per-animal name and returns that name. */
+    public String assignAnimalPhoto(long animalId, String storedFileName) {
+        if (animalId <= 0) throw ApiException.badRequest("L'identifiant de l'animal est invalide.");
+        Path source = resolve(storedFileName);
+        if (!Files.isRegularFile(source)) throw ApiException.badRequest("La photo envoyée est introuvable.");
+        String extension = storedFileName.toLowerCase().endsWith(".png") ? ".png" : ".jpg";
+        String targetName = "animal-" + animalId + extension;
+        Path target = resolve(targetName);
+        try {
+            Files.createDirectories(storageDir);
+            Files.move(source, target, StandardCopyOption.REPLACE_EXISTING);
+            String otherName = "animal-" + animalId + (".png".equals(extension) ? ".jpg" : ".png");
+            if (!otherName.equals(targetName)) Files.deleteIfExists(resolve(otherName));
+            return targetName;
+        } catch (IOException ex) {
+            LOGGER.log(Level.SEVERE, "Erreur lors de l'enregistrement de la photo animal", ex);
+            throw ApiException.internalError("Erreur lors du stockage de la photo.");
+        }
+    }
+
+    /** Returns the stored file name when this animal has a JPEG or PNG photo. */
+    public String findAnimalPhoto(long animalId) {
+        if (animalId <= 0) return null;
+        String jpeg = "animal-" + animalId + ".jpg";
+        String png = "animal-" + animalId + ".png";
+        if (Files.isRegularFile(resolve(jpeg))) return jpeg;
+        if (Files.isRegularFile(resolve(png))) return png;
+        return null;
+    }
 }

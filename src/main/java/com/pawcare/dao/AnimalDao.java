@@ -210,7 +210,7 @@ public final class AnimalDao {
             }
             return new Animal(id, ownerId, resultSet.getString("name"), resultSet.getString("species_code"),
                     resultSet.getString("breed_code"), birthDate == null ? null : birthDate.toLocalDate(), sex,
-                    weightKg, active, createdAt.toLocalDateTime());
+                    weightKg, active, createdAt.toLocalDateTime(), null);
         } catch (NullPointerException | IllegalArgumentException ex) {
             throw new SQLException("La ligne animals ne respecte pas les champs obligatoires.", ex);
         }

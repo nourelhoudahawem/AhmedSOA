@@ -19,10 +19,14 @@ import com.pawcare.model.Vaccination;
 import com.pawcare.security.AuthFilter;
 import com.pawcare.security.AuthenticatedUser;
 import com.pawcare.security.UserRole;
+import com.pawcare.service.AnimalService;
 import com.pawcare.service.CatalogXmlService;
+import com.pawcare.service.MediaStorageService;
 import com.pawcare.service.MedicalRecordService;
 import com.pawcare.service.TreatmentService;
 import com.pawcare.service.VaccinationService;
+import org.glassfish.jersey.media.multipart.FormDataContentDisposition;
+import org.glassfish.jersey.media.multipart.FormDataParam;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.GET;
@@ -35,6 +39,7 @@ import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
+import java.io.InputStream;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.List;
@@ -54,12 +59,18 @@ public final class MedicalManagementResource {
     private final VaccinationService vaccinationService;
     private final TreatmentService treatmentService;
     private final CatalogXmlService catalog;
+    private final AnimalResource animalsApi;
 
     public MedicalManagementResource() {
-        this(new JdbcExecutor(DatabaseConfig::getConnection), CatalogXmlService.getDefaultInstance());
+        this(new JdbcExecutor(DatabaseConfig::getConnection), CatalogXmlService.getDefaultInstance(),
+                new MediaStorageService());
     }
 
     public MedicalManagementResource(JdbcExecutor jdbc, CatalogXmlService catalog) {
+        this(jdbc, catalog, null);
+    }
+
+    private MedicalManagementResource(JdbcExecutor jdbc, CatalogXmlService catalog, MediaStorageService mediaStorage) {
         Objects.requireNonNull(jdbc, "jdbc");
         this.catalog = Objects.requireNonNull(catalog, "catalog");
         this.animals = new AnimalDao(jdbc);
@@ -69,6 +80,37 @@ public final class MedicalManagementResource {
         this.medicalRecordService = new MedicalRecordService(medicalRecords);
         this.vaccinationService = new VaccinationService(new VaccinationDao(jdbc));
         this.treatmentService = new TreatmentService(jdbc);
+        this.animalsApi = new AnimalResource(new AnimalService(jdbc, catalog), mediaStorage);
+    }
+
+    @GET
+    public AnimalResource.AnimalResponse getAnimal(@Context HttpServletRequest request,
+                                                    @PathParam("animalId") long animalId) {
+        return animalsApi.findById(request, animalId);
+    }
+
+    @PUT
+    public AnimalResource.AnimalResponse updateAnimal(@Context HttpServletRequest request,
+                                                       @PathParam("animalId") long animalId,
+                                                       AnimalResource.AnimalRequest body) {
+        return animalsApi.update(request, animalId, body);
+    }
+
+    @POST
+    @Path("/photo")
+    @Consumes(MediaType.MULTIPART_FORM_DATA)
+    public AnimalResource.AnimalResponse uploadPhoto(@Context HttpServletRequest request,
+                                                      @PathParam("animalId") long animalId,
+                                                      @FormDataParam("photo") InputStream photo,
+                                                      @FormDataParam("photo") FormDataContentDisposition disposition) {
+        return animalsApi.uploadPhoto(request, animalId, photo, disposition);
+    }
+
+    @GET
+    @Path("/photo")
+    @Produces({"image/jpeg", "image/png"})
+    public Response animalPhoto(@Context HttpServletRequest request, @PathParam("animalId") long animalId) {
+        return animalsApi.photo(request, animalId);
     }
 
     @GET

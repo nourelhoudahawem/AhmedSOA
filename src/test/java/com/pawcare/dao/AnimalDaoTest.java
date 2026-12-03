@@ -39,7 +39,7 @@ class AnimalDaoTest {
         Animal found = dao(db).findById(11).orElseThrow();
 
         assertEquals(new Animal(11L, 4L, "Milo", "DOG", "MIXED", BIRTH, Sex.MALE,
-                new BigDecimal("12.40"), true, CREATED), found);
+                new BigDecimal("12.40"), true, CREATED, null), found);
         assertEquals(11L, db.parameters.get(0).get(1));
         assertTrue(db.sql.get(0).contains("WHERE id = ?"));
         assertTrue(db.allPrepared);
@@ -85,7 +85,7 @@ class AnimalDaoTest {
     void createReturnsGeneratedIdAndPersistedTimestamp() {
         FakeDb db = new FakeDb();
         Animal input = new Animal(null, 4L, "Milo", "DOG", "MIXED", BIRTH, Sex.MALE,
-                new BigDecimal("12.40"), true, null);
+                new BigDecimal("12.40"), true, null, null);
 
         Animal created = dao(db).create(input);
 
@@ -108,7 +108,7 @@ class AnimalDaoTest {
         db.rows.put(11L, row(11, 4, "Before", "DOG", "MIXED", null, "MALE", null, true,
                 Timestamp.valueOf(CREATED)));
         Animal changes = new Animal(11L, 88L, "After", "CAT", "EUROPEAN", BIRTH, Sex.FEMALE,
-                new BigDecimal("3.20"), false, CREATED.plusDays(2));
+                new BigDecimal("3.20"), false, CREATED.plusDays(2), null);
 
         Animal updated = dao(db).update(changes).orElseThrow();
 
@@ -120,7 +120,7 @@ class AnimalDaoTest {
         assertFalse(db.sql.get(0).contains("created_at ="));
         assertEquals(11L, db.parameters.get(0).get(8));
         assertTrue(dao(db).update(new Animal(999L, 4L, "Absent", "DOG", "X", null, Sex.UNKNOWN,
-                null, true, CREATED)).isEmpty());
+                null, true, CREATED, null)).isEmpty());
     }
 
     @Test
